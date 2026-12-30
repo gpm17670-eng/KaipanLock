@@ -1,5 +1,6 @@
 import FamilyControls
 import Foundation
+import ManagedSettings
 
 /// App 与 DeviceActivityMonitor 扩展共享的持久化存储。
 final class GuardStorage {
