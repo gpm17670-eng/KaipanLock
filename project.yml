@@ -1,0 +1,78 @@
+name: KaipanLock
+
+options:
+  minimumXcodeGenVersion: 2.38.0
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    PROVISIONING_PROFILE_SPECIFIER: ""
+    ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: NO
+    INFOPLIST_OUTPUT_FORMAT: xml
+
+targets:
+  KaipanLock:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: KaipanLock/App
+      - path: KaipanLock/Shared
+      - path: KaipanLock/Assets.xcassets
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.KaipanLock
+        PRODUCT_NAME: KaipanLock
+        CODE_SIGN_ENTITLEMENTS: KaipanLock/KaipanLock.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 开盘锁
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: KaipanLockMonitor
+        embed: true
+
+  KaipanLockMonitor:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: KaipanLock/Shared
+      - path: KaipanLockMonitor/DeviceActivityMonitorExtension.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.KaipanLock.Monitor
+        PRODUCT_NAME: KaipanLockMonitor
+        CODE_SIGN_ENTITLEMENTS: KaipanLockMonitor/KaipanLockMonitor.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: KaipanLockMonitor/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+
+schemes:
+  KaipanLock:
+    build:
+      targets:
+        KaipanLock: all
+        KaipanLockMonitor: all
+    run:
+      config: Debug
+    archive:
+      config: Release
