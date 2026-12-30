@@ -20,8 +20,8 @@
 不需要自己的 Mac，也不需要苹果开发者账号：
 
 1. 创建一个 GitHub 仓库，把本目录的全部内容上传到 `main` 分支；
-2. 打开仓库的 **Actions → Build TrollStore IPA → Run workflow**；
-3. 等 `macos-26` 构建完成，下载 Artifact `KaipanLock-TrollStore-IPA`；
+2. 打开仓库的 **Actions → Build TrollStore IPA → Run workflow**；默认使用 `macos-15`，排队久时可在下拉框改选 `macos-15-intel`、`macos-26` 等 runner；
+3. 等构建完成，下载 Artifact `KaipanLock-TrollStore-IPA`；
 4. 解压后得到 `KaipanLock.ipa`，传到手机并用 TrollStore 打开安装。
 
 默认值已经可用：
@@ -41,7 +41,7 @@ bash scripts/configure-identifiers.sh com.yourname ABCDE12345
 
 ## 在 Mac 本地生成 IPA
 
-要求：macOS、Xcode 26.x、[XcodeGen](https://github.com/yonaskolb/XcodeGen) 和 `ldid`。
+要求：macOS、较新的 Xcode（本次云端构建使用 Xcode 26.3）、[XcodeGen](https://github.com/yonaskolb/XcodeGen) 和 `ldid`。
 
 ```bash
 brew install xcodegen ldid
@@ -75,7 +75,13 @@ bash scripts/build-ipa.sh
 - 后台日程按分钟触发，可能有最多约 59 秒的边界误差；需要验证 14:59 前的下单缓冲是否足够。
 - 当前规则每天重复，包括周末；不会自动识别法定休市日。
 - 这是自律工具。懂 TrollStore 的用户仍能删除 App、撤销授权或重装系统，项目不提供防破解保护。
-- 源码已经通过 XML/JSON/YAML 和 Swift 语法树静态检查，但我当前所在的 Windows 环境没有 Xcode，无法实际编译或真机验证；首次安装后请按上面的临时时段方法测试。
+- 项目已通过 GitHub Actions 的 macOS 编译、ldid 签名和 IPA 打包；主 App 与监控扩展的 arm64 二进制均确认包含 `Family Controls` entitlement。尚未在你的真机 TrollStore 环境上运行验证，首次安装后请按上面的临时时段方法测试。
+
+## 已验证的构建
+
+- 成功构建：[GitHub Actions run 52720351497](https://github.com/gpm17670-eng/KaipanLock/actions/runs/52720351497)
+- 产物大小：186280 字节
+- SHA-256：`8e0052a2380fa4c26e76852e37b503a9f180ffed25ed24aa38b255fa764055a0`
 
 ## 目录
 
